@@ -1,0 +1,21 @@
+# Ruff configuration mirroring the flake8 rules in 2015/tox.ini:
+#   max-line-length = 119, max-complexity = 10,
+#   ignore = E226,E302,E41,W503,W504
+# W503/W504 have no Ruff equivalent (Ruff never enforces them).
+line-length = 119
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "C90"]
+ignore = [
+    "E226",  # missing whitespace around arithmetic operator
+    "E302",  # expected 2 blank lines
+    "E401",  # multiple imports on one line
+    "E402",  # module level import not at top (solutions do sys.path setup first)
+]
+
+[lint.mccabe]
+max-complexity = 10
+
+[format]
+quote-style = "preserve"

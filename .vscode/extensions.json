@@ -1,0 +1,22 @@
+{
+    "recommendations": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "charliermarsh.ruff",
+        "ms-toolsai.jupyter",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "golang.go",
+        "ms-vscode.cpptools",
+        "ms-vscode.makefile-tools",
+        "bscan.perlnavigator",
+        "betterthantomorrow.calva",
+        "evzen-wybitul.magic-racket",
+        "hverlin.mise-vscode",
+        "usernamehw.errorlens",
+        "editorconfig.editorconfig",
+        "github.vscode-pull-request-github",
+        "njpwerner.autodocstring"
+    ]
+}

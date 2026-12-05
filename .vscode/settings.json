@@ -1,4 +1,111 @@
 {
     "terminal.integrated.fontSize": 10,
-    "terminal.integrated.fontFamily": "monospace"
+    "terminal.integrated.fontFamily": "monospace",
+
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true
+    },
+
+    // ---------------------------------------------------------------
+    // Shared tooling
+    // ---------------------------------------------------------------
+    // mise supplies Python, Node and Go; let it point each extension at them.
+    "mise.configureExtensionsAutomatically": true,
+    // Inline diagnostics; skip info/hint so ruff and Pylance stay readable.
+    "errorLens.enabledDiagnosticLevels": ["error", "warning"],
+    "errorLens.delay": 300,
+    "githubPullRequests.pullBranch": "never",
+
+    // ---------------------------------------------------------------
+    // Python (primary language, developed interactively)
+    // ---------------------------------------------------------------
+    // Interpreter comes from mise (see "Shared tooling" above).
+    "python.analysis.extraPaths": ["${workspaceFolder}/python"],
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.autoImportCompletions": true,
+    "python.terminal.executeInFileDir": true,
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        // Off on purpose: ruff would rewrite ~380 of 489 existing files, so
+        // format on demand (Shift+Alt+F) rather than on every save.
+        "editor.formatOnSave": false,
+        "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit"
+        },
+        "editor.rulers": [119]
+    },
+    "ruff.configuration": "${workspaceFolder}/python/ruff.toml",
+    "ruff.lineLength": 119,
+    "autoDocstring.docstringFormat": "google-notypes",
+    "autoDocstring.quoteStyle": "\"\"\"",
+    "autoDocstring.startOnNewLine": true,
+
+    // Interactive window: Shift+Enter sends the current line/selection or
+    // `# %%` cell to a kernel. Working dir is the solution's own folder so
+    // relative input paths resolve the same way as `python solution1.py`.
+    "jupyter.interactiveWindow.textEditor.executeSelection": true,
+    "jupyter.interactiveWindow.creationMode": "perFile",
+    "jupyter.interactiveWindow.codeLens.enable": true,
+    "jupyter.notebookFileRoot": "${fileDirname}",
+    "jupyter.askForKernelRestart": false,
+
+    // ---------------------------------------------------------------
+    // JavaScript (ESLint 9 flat config + Prettier live in javascript/)
+    // ---------------------------------------------------------------
+    "eslint.workingDirectories": [
+        { "directory": "javascript", "changeProcessCWD": true }
+    ],
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "editor.rulers": [120]
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+
+    // ---------------------------------------------------------------
+    // Go (module root is go/, gopls finds it automatically)
+    // ---------------------------------------------------------------
+    "go.useLanguageServer": true,
+    "go.formatTool": "gofmt",
+    "go.lintTool": "staticcheck",
+    "[go]": {
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+
+    // ---------------------------------------------------------------
+    // C (C11, gcc, helper headers in c/lib)
+    // ---------------------------------------------------------------
+    "C_Cpp.default.compilerPath": "/usr/bin/gcc",
+    "C_Cpp.default.cStandard": "c11",
+    "C_Cpp.default.includePath": ["${workspaceFolder}/c/lib"],
+    "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+    "makefile.makefilePath": "${workspaceFolder}/c/Makefile",
+    "makefile.configureOnOpen": false,
+
+    // ---------------------------------------------------------------
+    // Perl (Perl Navigator; lib under perl/lib, perltidy profile in perl/)
+    // ---------------------------------------------------------------
+    "perlnavigator.includePaths": ["${workspaceFolder}/perl/lib"],
+    "perlnavigator.perltidyProfile": "${workspaceFolder}/perl/.perltidyrc",
+    "perlnavigator.perlcriticEnabled": true,
+    "perlnavigator.severity3": "warning",
+
+    // ---------------------------------------------------------------
+    // Clojure (Calva) and Racket (Magic Racket)
+    // ---------------------------------------------------------------
+    "calva.paredit.defaultKeyMap": "strict",
+    "magicRacket.general.racketPath": "racket",
+    "go.alternateTools": {
+        "go": "/home/dneff/.local/share/mise/shims/go"
+    },
+    "debug.javascript.defaultRuntimeExecutable": {
+        "pwa-node": "/home/dneff/.local/share/mise/shims/node"
+    },
+    "python.defaultInterpreterPath": "/home/dneff/.local/share/mise/installs/python/latest/bin/python"
 }

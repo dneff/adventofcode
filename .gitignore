@@ -12,3 +12,7 @@
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Clojure tooling caches (Calva / clojure-lsp / clj-kondo)
+.lsp/
+.clj-kondo/.cache/
+.cpcache/

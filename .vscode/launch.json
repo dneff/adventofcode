@@ -1,0 +1,43 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: current solution",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "cwd": "${fileDirname}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Python: verify current day",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/python/verify_solutions.py",
+            "args": ["${input:year}", "${input:day}"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Node: current solution",
+            "type": "node",
+            "request": "launch",
+            "program": "${file}",
+            "cwd": "${fileDirname}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Go: current solution",
+            "type": "go",
+            "request": "launch",
+            "mode": "debug",
+            "program": "${file}",
+            "cwd": "${fileDirname}"
+        }
+    ],
+    "inputs": [
+        { "id": "year", "type": "promptString", "description": "Year (e.g. 2022)" },
+        { "id": "day",  "type": "promptString", "description": "Day (e.g. 16)" }
+    ]
+}
