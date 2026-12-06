@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(SCRIPT_DIR, "../../"))
 
 from aoc_helpers import AoCInput, AoCUtils  # noqa: E402
 
-INPUT_FILE = os.path.join(SCRIPT_DIR, "../../../../aoc-data/2026/4/input")
+INPUT_FILE = AoCInput.input_path(__file__)
 
 ILLEGIBLE = "?"
 
@@ -58,11 +58,11 @@ def fewest_instructions(barcode):
     return next(count for count in range(1, len(barcode) + 1) if can_reprint(barcode, count))
 
 
-def solve_part1():
+def solve():
     """Total number of instructions required to reprint every barcode."""
     barcodes = AoCInput.read_lines(INPUT_FILE)
     return sum(fewest_instructions(barcode) for barcode in barcodes)
 
 
 if __name__ == "__main__":
-    AoCUtils.print_solution(1, solve_part1())
+    AoCUtils.print_solution(AoCUtils.part_number(__file__), solve())

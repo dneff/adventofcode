@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(SCRIPT_DIR, "../../"))
 
 from aoc_helpers import AoCInput, AoCUtils  # noqa: E402
 
-INPUT_FILE = os.path.join(SCRIPT_DIR, "../../../../aoc-data/2026/2/input")
+INPUT_FILE = AoCInput.input_path(__file__)
 
 COLOR_CYCLE = "roygbv"
 STARTING_COLOR = "r"
@@ -47,11 +47,11 @@ def total_distance(program, starting_color=STARTING_COLOR):
     return distance
 
 
-def solve_part1():
+def solve():
     """Return the distance the robot travels running the puzzle-input program from red."""
     program = AoCInput.read_file(INPUT_FILE).strip()
     return total_distance(program)
 
 
 if __name__ == "__main__":
-    AoCUtils.print_solution(1, solve_part1())
+    AoCUtils.print_solution(AoCUtils.part_number(__file__), solve())

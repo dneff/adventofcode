@@ -17,15 +17,15 @@ sys.path.insert(0, os.path.join(SCRIPT_DIR, "../../"))
 
 from aoc_helpers import AoCInput, AoCUtils  # noqa: E402
 
-INPUT_FILE = os.path.join(SCRIPT_DIR, "../../../../aoc-data/2026/3/input")
+INPUT_FILE = AoCInput.input_path(__file__)
 
 
 def tree_positions(grid):
     """Return a set of (x, y) positions of trees in the grid."""
     return {(x, y) for y, row in enumerate(grid) for x, cell in enumerate(row) if cell == "#"}
 
-def solve_part1():
-    """Solve part 1."""
+def solve():
+    """Count grid-aligned squares with a tree at all four corners."""
     lines = AoCInput.read_lines(INPUT_FILE)
     trees = tree_positions(lines)
     max_trees_x = max(x for x, y in trees)
@@ -43,4 +43,4 @@ def solve_part1():
 
 
 if __name__ == "__main__":
-    AoCUtils.print_solution(1, solve_part1())
+    AoCUtils.print_solution(AoCUtils.part_number(__file__), solve())

@@ -18,11 +18,11 @@ sys.path.insert(0, os.path.join(SCRIPT_DIR, "../../"))
 
 from aoc_helpers import AoCInput, AoCUtils  # noqa: E402
 
-INPUT_FILE = os.path.join(SCRIPT_DIR, "../../../../aoc-data/2026/1/input")
+INPUT_FILE = AoCInput.input_path(__file__)
 TOP_N = 3
 
 
-def solve_part2():
+def solve():
     """Return the product of the TOP_N least frequently occurring container IDs."""
     container_ids = [int(line) for line in AoCInput.read_lines(INPUT_FILE)]
     id_counts = Counter(container_ids)
@@ -32,4 +32,4 @@ def solve_part2():
 
 
 if __name__ == "__main__":
-    AoCUtils.print_solution(2, solve_part2())
+    AoCUtils.print_solution(AoCUtils.part_number(__file__), solve())

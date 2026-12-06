@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(SCRIPT_DIR, "../../"))
 
 from aoc_helpers import AoCInput, AoCUtils  # noqa: E402
 
-INPUT_FILE = os.path.join(SCRIPT_DIR, "../../../../aoc-data/2026/3/input")
+INPUT_FILE = AoCInput.input_path(__file__)
 
 
 def tree_positions(grid):
@@ -78,7 +78,7 @@ def find_rotated_squares(trees):
 
     return square_count
 
-def solve_part2():
+def solve():
     """Solve part 2: count squares of trees at any rotation."""
     lines = AoCInput.read_lines(INPUT_FILE)
     trees = tree_positions(lines)
@@ -86,4 +86,4 @@ def solve_part2():
 
 
 if __name__ == "__main__":
-    AoCUtils.print_solution(2, solve_part2())
+    AoCUtils.print_solution(AoCUtils.part_number(__file__), solve())

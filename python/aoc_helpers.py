@@ -10,12 +10,31 @@ from collections import defaultdict, deque, Counter
 from heapq import heappush, heappop
 from math import gcd
 from functools import reduce
+from pathlib import Path
 from typing import List, Dict, Tuple, Set, Optional, Union, Callable, Any
 
 
 class AoCInput:
     """Input reading and parsing utilities."""
-    
+
+    @staticmethod
+    def input_path(solution_file: str) -> str:
+        """Path to the puzzle input for a solution laid out as python/YEAR/DD/solutionN.py.
+
+        The year and day come from the solution's folder names, and the input is read from
+        the aoc-data repository, a sibling of this one: python/2026/05/ -> aoc-data/2026/5/input.
+
+        Args:
+            solution_file: The calling solution's __file__
+
+        Returns:
+            Path to the input file
+        """
+        day_dir = Path(solution_file).resolve().parent
+        year, day = int(day_dir.parent.name), int(day_dir.name)
+        aoc_data = Path(__file__).resolve().parent.parent.parent / "aoc-data"
+        return str(aoc_data / str(year) / str(day) / "input")
+
     @staticmethod
     def read_lines(filename: str, preserve_leading_space: bool = False) -> List[str]:
         """Read all lines from file, stripped of whitespace.
@@ -519,7 +538,16 @@ class AoCUtils:
     def print_solution(part: int, answer: Any):
         """Standard solution printing format."""
         print(f"Part {part}: {answer}")
-    
+
+    @staticmethod
+    def part_number(solution_file: str) -> int:
+        """Puzzle part from a solution's file name: solution1.py -> 1, solution2.py -> 2.
+
+        Args:
+            solution_file: The calling solution's __file__
+        """
+        return int(Path(solution_file).stem.removeprefix("solution"))
+
     @staticmethod
     def chunks(lst: List[Any], n: int) -> List[List[Any]]:
         """Split list into chunks of size n."""
