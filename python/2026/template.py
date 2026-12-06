@@ -5,6 +5,9 @@ https://adventofcode.com/2026/day/N
 PUZZLE SUMMARY: the setup, the input format, and the puzzle's own terms for things.
 
 Part N: QUESTION
+
+SOLUTION METHOD:
+A brief summary of the algorithm, and the key insight that makes it work.
 """
 
 import os
